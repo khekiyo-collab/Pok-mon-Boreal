@@ -1,0 +1,15 @@
+name: build-nro
+on: [push, workflow_dispatch]
+jobs:
+  nro:
+    runs-on: ubuntu-latest
+    container: devkitpro/devkita64:latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -E tar xf boreal-nx.zip
+      - run: cd boreal-nx && sh build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: boreal-nro
+          path: boreal-nx/build/boreal.nro
+          if-no-files-found: error
